@@ -454,8 +454,10 @@ namespace WinFormsApp1
             {
                 res_Label.Text = "不能為零！計算無意義！";
             }
-
+            catch (Exception ex)
+            {
+                res_Label.Text = $"發生預期之外的錯誤\n錯誤訊息：{ex.Message}";
+            }
         }
-
     }
 }
