@@ -6,9 +6,9 @@ using System.Windows.Forms;
 
 namespace WinFormsApp1
 {
-    public partial class Form1 : Form
+    public partial class CalcApp : Form
     {
-        public Form1()
+        public CalcApp()
         {
             InitializeComponent();
         }
@@ -469,100 +469,7 @@ namespace WinFormsApp1
         }
         private void tabControl1_Click(object sender, EventArgs e)
         {
-            res_text.Text = "";//清除資料
-        }
-
-        private void summit_button_Click(object sender, EventArgs e)
-        {
-            if (add_radioButton.Checked)
-            {
-                try
-                {
-                    //把 val1 的文字，轉成數字，存進叫 num1 的盒子
-                    double num1 = Convert.ToInt32(val1.Text);
-                    //把 val2 的文字，轉成數字，存進叫 num2 的盒子
-                    double num2 = Convert.ToInt32(val2.Text);
-                    // 步驟 3：把兩個數字加起來，轉回文字，顯示出來
-                    res_text.Text = (num1 + num1).ToString();
-                }
-                catch (FormatException)
-                {
-                    // 當使用者輸入字母、符號、留白時，會被這裡攔截
-                    res_text.Text = "請輸入正確的數字";
-                    return;
-                }
-                catch (Exception)
-                {
-                    res_text.Text = "請輸入正確的數字";
-                }
-            }
-            if (min_radioButton.Checked)
-            {
-                try
-                {
-                    //把Val1 的文字，轉成數字，存進num1的臉面
-                    double num1 = Convert.ToInt32(val1.Text);
-                    //把Val2 的文字，轉成數字，存進num2的裡面
-                    double num2 = Convert.ToInt32(val2.Text);
-                    //把兩個數字加起來，轉回文字，再顯示出來
-                    res_text.Text = (num1 - num2).ToString();
-                }
-                catch (Exception) //try-catch判斷
-                {
-                    res_text.Text = "請輸入正確的數字";
-                }
-            }
-            if (mul_radioButton.Checked)
-            {
-                try
-                {
-                    res_text.Text = (double.TryParse(val1.Text, out double num1) && double.TryParse(val2.Text, out double num2))
-                      ? (num1 * num2).ToString() : "請輸入正確的數字";  //三元判斷式
-                }
-                catch (Exception) //try-catch判斷
-                {
-                    res_text.Text = "請輸入正確的數字";
-                }
-            }
-            if (div_radioButton.Checked)
-            {
-                try
-                {
-                    //宣告浮點數變數
-                    double num1 = 0;
-                    double num2 = 0;
-                    //檢查輸入是否為合法數字，如果不是，直接顯示錯誤並收工 (return)
-                    if (!double.TryParse(val1.Text, out num1) || !double.TryParse(val2.Text, out num2))
-                    {
-                        throw new FormatException();
-                    }
-                    // 驗證除數不能為零
-                    if (num2 == 0)
-                    {
-                        throw new ArithmeticException();
-                    }
-                    double result = num1 / num2;
-                    //驗證結果輸出
-                    if (double.IsNaN(result) || double.IsInfinity(result))
-                    {
-                        throw new ArithmeticException();
-                    }
-                    res_text.Text = result.ToString();
-                }
-                catch (FormatException)
-                {
-                    //當使用者輸入字母、符號、留白時，會被這裡攔截
-                    res_text.Text = "請輸入正確的數字";
-                    return;
-                }
-                catch (ArithmeticException)
-                {
-                    //這裡用catch抓到double除以0的非預期結果
-                    res_text.Text = "除數不能為零！計算無意義！";
-                    return;
-                }
-            }
-
+            res_text.Clear();//清除資料
         }
     }
 }
