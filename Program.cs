@@ -1,4 +1,4 @@
-namespace WinFormsApp1
+namespace CalcApp
 {
     internal static class Program
     {
